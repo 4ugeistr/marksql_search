@@ -1,0 +1,30 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div>
+      {% for category, message in messages %}
+        {% if category == 'error' %}
+          <div style="background-color:#f8d7da; color:rgb(156,0,6); border-radius:8px; padding:10px; margin-bottom:10px;">
+            {{ message }}
+          </div>
+        {% elif category == 'warning' %}
+          <div style="background-color:#fff3cd; color:rgb(156,87,0); border-radius:8px; padding:10px; margin-bottom:10px;">
+            {{ message }}
+          </div>
+        {% elif category == 'info' %}
+          <div style="background-color:#d4edda; color:rgb(0,97,0); border-radius:8px; padding:10px; margin-bottom:10px;">
+            {{ message }}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+<form action = "#" method="POST">
+	{% for search_term in search_terms %}
+		<label style="margin-top:8px; display:inline-block;" for = {{ search_term['key'] }} >{{ search_term['caption'] }}:</label><br>
+		<input type = {{ search_term['type'] }} name={{ search_term['key'] }} value="{{ session[search_term['key']] if session[search_term['key']] }}"  ><br>
+	{% endfor %}
+	<br>
+    <input type="submit" name="action" value="Шукати"/>
+	<input type="submit" name="action" value="Очистити"/>
+</form>

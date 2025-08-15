@@ -1,0 +1,81 @@
+<!--h1>Результати пошуку</h1-->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div>
+      {% for category, message in messages %}
+        {% if category == 'error' %}
+          <div style="background-color:#f8d7da; color:rgb(156,0,6); border-radius:8px; padding:10px; margin-bottom:10px;">
+            {{ message }}
+          </div>
+        {% elif category == 'warning' %}
+          <div style="background-color:#fff3cd; color:rgb(156,87,0); border-radius:8px; padding:10px; margin-bottom:10px;">
+            {{ message }}
+          </div>
+        {% elif category == 'info' %}
+          <div style="background-color:#d4edda; color:rgb(0,97,0); border-radius:8px; padding:10px; margin-bottom:10px;">
+            {{ message }}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!--p><i>Знайдено {{ book_details_list|length }} результатів:</i></p-->
+{% if book_details_list|length>3 %}
+<a href="/search">Назад до пошуку</a>
+{% endif %}
+
+<div class="container" style="display: table; width: 100%;">
+    {% for book in book_details_list %}
+    <div class="row" style="display: table-row;">
+
+        <div class="cell col1"
+             style="display: table-cell; padding: 10px; border-bottom: 1px solid black; vertical-align: top; width: 60%;">
+            <p>{{ book.udk }}</p>
+            {% if book["author"] %}
+                <p><b>{{ book.author }}</b></p>
+            {% else %}
+                <h3><i>без автора</i></h3>
+            {% endif %}
+            {% if book["title_addendum"] %}
+                <h3>{{ book["title"] }} : {{ book["title_addendum"] }}</h3>
+            {% else %}
+                <h3>{{ book["title"] }}</h3>
+            {% endif %}
+            <p>{{ book["publishing_place"] }} : {{ book["publisher"] }}, {{ book["publishing_year"] }}. - {{ book.volume }}</p>
+            {% if book["isbn"] %}
+                <p>ISBN: {{ book["isbn"] }}
+            {% endif %}
+
+            {% if book["keywords"] %}
+                <p>{{ book["keywords"] }}
+            {% endif %}
+        </div>
+        <div class="cell col2"
+             style="display: table-cell; padding: 10px; border-bottom: 1px solid black; vertical-align: top; width: 40%;">
+            <details open style="padding: 10px;">
+                <summary style="cursor: pointer; font-weight: bold;">Примірники</summary>
+                <table style="border: 1px solid gray; border-collapse: collapse; width: 100%;">
+                    <thead>
+                    <tr>
+                        <th style="border: 1px solid gray; border-collapse: collapse; padding: 5px;">Бібліотека</th>
+                        <th style="border: 1px solid gray; border-collapse: collapse; padding: 5px;">Кількість</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for entry in book.book_copies %}
+                    <tr>
+                        <td style="border: 1px solid gray; border-collapse: collapse; padding: 5px;">{{ entry.lib_description }}</td>
+                        <td style="border: 1px solid gray; border-collapse: collapse; padding: 5px;">{{ entry.qty }}</td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </details>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<br>
+<a href="/search">Назад до пошуку</a>
